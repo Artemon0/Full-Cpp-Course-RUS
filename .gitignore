@@ -41,6 +41,7 @@ out/
 # IDE файлы
 .vscode/
 .idea/
+.vs/
 *.swp
 *.swo
 *~
@@ -67,6 +68,7 @@ error.txt
 *.aps
 *.positions
 *.layout
+lab_plugin_marker_*.txt
 
 # Документы для релиза (не коммитим)
 RELEASE_NOTES.txt

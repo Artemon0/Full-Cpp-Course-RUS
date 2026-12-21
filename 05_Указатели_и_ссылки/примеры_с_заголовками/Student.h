@@ -2,31 +2,34 @@
 #define STUDENT_H
 
 #include <string>
-using namespace std;
 
 /*
  * Заголовочный файл класса Student
  * Демонстрирует разделение объявления и реализации класса
+ *
+ * В заголовках не используем "using namespace std;" — иначе в файлах,
+ * которые подключают этот заголовок, возникает конфликт имён (например,
+ * std::byte и byte из <windows.h> в C++17).
  */
 
 class Student {
 private:
-    string name;
+    std::string name;
     int age;
     double gpa;
-    
+
 public:
     // Конструктор
-    Student(string name, int age, double score);
-    
+    Student(std::string name, int age, double score);
+
     // Геттеры
-    string getName() const;
+    std::string getName() const;
     int getAge() const;
     double getGPA() const;
-    
+
     // Сеттеры
     void setGPA(double score);
-    
+
     // Методы
     void showInfo() const;
     bool isExcellent() const;

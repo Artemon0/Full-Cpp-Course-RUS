@@ -7,7 +7,7 @@ using namespace std;
  */
 
 // Конструктор
-Student::Student(string name, int age, double score) 
+Student::Student(string name, int age, double score)
     : name(name), age(age), gpa(score) {}
 
 // Геттеры
