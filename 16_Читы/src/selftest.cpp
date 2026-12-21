@@ -5,7 +5,7 @@
 #include "cs2_offsets.h"
 #include "csgo_offsets.hpp"
 #include "json.h"
-#include "math.h"
+#include "cheat_math.h"
 
 #include <cmath>
 #include <cstdio>

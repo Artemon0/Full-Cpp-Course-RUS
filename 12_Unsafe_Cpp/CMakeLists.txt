@@ -17,7 +17,9 @@ endforeach()
 
 # Для урока про переполнение буфера: демонстрация намеренно содержит
 # запись за пределы массива внутри собственной структуры.
-if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+# Флаги -Wno-stringop-overflow/-Wno-array-bounds поддерживаются GCC;
+# у Clang первый флаг неизвестен и даёт -Wunknown-warning-option.
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
     target_compile_options(unsafe_03_overflow PRIVATE -Wno-stringop-overflow -Wno-array-bounds)
 endif()
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "math.h"
+#include "cheat_math.h"
 
 #include <cstdint>
 #include <string>
