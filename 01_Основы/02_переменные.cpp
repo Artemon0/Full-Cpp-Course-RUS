@@ -164,8 +164,10 @@ void example_data_types() {
 class Car {
 
   static int main() {
+#ifdef _WIN32
     SetConsoleCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
+#endif
     string name;
     int age;
     float price;

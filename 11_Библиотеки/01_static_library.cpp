@@ -10,7 +10,7 @@
  * Вручную (GCC/Clang):
  *   g++ -c mathlib/mathlib.cpp -o mathlib.o
  *   ar rcs libmathlib.a mathlib.o
- *   g++ 01_статическая_библиотека.cpp -Imathlib -L. -lmathlib -o static_demo
+ *   g++ 01_static_library.cpp -Imathlib -L. -lmathlib -o static_demo
  * ============================================================================
  */
 

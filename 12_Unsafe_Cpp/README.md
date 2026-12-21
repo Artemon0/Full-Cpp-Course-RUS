@@ -15,9 +15,9 @@
 | Файл | Тема |
 |------|------|
 | `01_undefined_behavior.cpp` | Знаковое переполнение, сдвиги, неинициализированная память, выход за границы, strict aliasing, sequence points; безопасные аналоги и санитайзеры |
-| `02_указатели_и_память.cpp` | `alignas`, `sizeof`/`alignof`, placement new и ручной вызов деструктора, `std::launder`, `offsetof`, классический `container_of`, `memcpy` для trivially copyable типов, невыровненный доступ |
-| `03_переполнение_буфера.cpp` | Контролируемая перезапись соседнего поля внутри одной структуры, сравнение с безопасным `std::array` + `std::string_view`, обзор защит (stack canary, ASLR, DEP/NX, CFG) |
-| `04_биты_и_type_punning.cpp` | Endianness, биты `float` через `memcpy`, union-punning, битовые поля, маски, popcount, безопасное чтение из невыровненной памяти |
+| `02_pointers_and_memory.cpp` | `alignas`, `sizeof`/`alignof`, placement new и ручной вызов деструктора, `std::launder`, `offsetof`, классический `container_of`, `memcpy` для trivially copyable типов, невыровненный доступ |
+| `03_buffer_overflow.cpp` | Контролируемая перезапись соседнего поля внутри одной структуры, сравнение с безопасным `std::array` + `std::string_view`, обзор защит (stack canary, ASLR, DEP/NX, CFG) |
+| `04_bits_and_type_punning.cpp` | Endianness, биты `float` через `memcpy`, union-punning, битовые поля, маски, popcount, безопасное чтение из невыровненной памяти |
 
 ## 🔥 Коротко о главном
 
@@ -101,7 +101,7 @@ ctest --test-dir build -R unsafe --output-on-failure
 
 ```bash
 g++ -std=c++17 -O2 -Wall -Wextra "12_Unsafe_Cpp/01_undefined_behavior.cpp" -o ub
-g++ -std=c++17 -O2 -fsanitize=address,undefined "12_Unsafe_Cpp/02_указатели_и_память.cpp" -o mem
+g++ -std=c++17 -O2 -fsanitize=address,undefined "12_Unsafe_Cpp/02_pointers_and_memory.cpp" -o mem
 ```
 
 > 💡 Почему примеры UB не запускаются «по-настоящему»? Потому что их результат

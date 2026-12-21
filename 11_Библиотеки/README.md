@@ -9,8 +9,8 @@
 |--------------|------------|
 | `mathlib/` | Простая **статическая** библиотека (`.a` / `.lib`) с математическими функциями |
 | `greeter/` | **Динамическая** библиотека (`.dll` / `.so` / `.dylib`) с C-интерфейсом |
-| `01_статическая_библиотека.cpp` | Линковка с `mathlib` на этапе сборки |
-| `02_динамическая_библиотека.cpp` | Загрузка `greeter` через `LoadLibraryA` / `dlopen`, поиск символов, вызов функций |
+| `01_static_library.cpp` | Линковка с `mathlib` на этапе сборки |
+| `02_dynamic_library.cpp` | Загрузка `greeter` через `LoadLibraryA` / `dlopen`, поиск символов, вызов функций |
 | `dynamic_library.h` | Кроссплатформенная RAII-обёртка `DynamicLibrary` |
 | `CMakeLists.txt` | Сборка всего раздела под Windows / Linux / macOS |
 
@@ -38,7 +38,7 @@ ar rcs libmathlib.a mathlib.o          # Linux/macOS статический ар
 Подключить:
 
 ```bash
-g++ 01_статическая_библиотека.cpp -Imathlib -L. -lmathlib -o static_demo
+g++ 01_static_library.cpp -Imathlib -L. -lmathlib -o static_demo
 ```
 
 ### Динамическая библиотека (`.dll`, `.so`, `.dylib`)

@@ -69,14 +69,14 @@
 * `01_undefined_behavior.cpp` — знаковое переполнение, сдвиги, неинициализированная
   память, выход за границы, strict aliasing, sequence points; безопасные аналоги
   и санитайзеры.
-* `02_указатели_и_память.cpp` — `alignas`, `sizeof`/`alignof`, placement new и
+* `02_pointers_and_memory.cpp` — `alignas`, `sizeof`/`alignof`, placement new и
   явный вызов деструктора, `std::launder`, `offsetof`, `container_of`,
   `reinterpret_cast` через `uintptr_t`, невыровненный доступ через `memcpy`.
-* `03_переполнение_буфера.cpp` — **контролируемая** перезапись соседнего поля
+* `03_buffer_overflow.cpp` — **контролируемая** перезапись соседнего поля
   внутри одной локальной структуры (без выхода за объект и без вреда системе),
   сравнение с безопасным `std::array` + `std::string_view`, обзор защит
   (stack canary, ASLR, DEP/NX, CFG).
-* `04_биты_и_type_punning.cpp` — endianness, биты `float` через `memcpy`,
+* `04_bits_and_type_punning.cpp` — endianness, биты `float` через `memcpy`,
   union-punning, битовые поля, маски, popcount.
 
 ### 4. 🧠 Память процессов и трейнер — раздел `13_Память_и_процессы`
@@ -110,15 +110,15 @@
 
 ### 6. 🎉 Приколюхи — раздел `15_Приколюхи`
 
-* `01_обработчик_краша.cpp` — `SetUnhandledExceptionFilter` + `CaptureStackBackTrace`
+* `01_crash_handler.cpp` — `SetUnhandledExceptionFilter` + `CaptureStackBackTrace`
   (Windows), `sigaction` + `backtrace_symbols_fd` (Linux/macOS); собирается с
   `-rdynamic` на Linux.
-* `02_арена_аллокатор.cpp` — bump-аллокатор поверх выровненного буфера: placement new,
+* `02_arena_allocator.cpp` — bump-аллокатор поверх выровненного буфера: placement new,
   выравнивание, `reset()`, `std::bad_alloc` при переполнении.
-* `03_вычисления_на_этапе_компиляции.cpp` — `constexpr`-факториал, Фибоначчи,
+* `03_constexpr.cpp` — `constexpr`-факториал, Фибоначчи,
   простые числа, FNV-1a, таблица первых 25 простых в бинарнике, `static_assert`,
   шаблонный `Factorial<N>`, `if constexpr`.
-* `04_вращающийся_бублик.cpp` — классический ASCII-donut с z-буфером и ANSI-цветами;
+* `04_ascii_donut.cpp` — классический ASCII-donut с z-буфером и ANSI-цветами;
   поддерживает `--frames` и `--fps`.
 
 ### 7. 🏗️ Сборка, тесты и CI

@@ -31,13 +31,13 @@ set_target_properties(greeter PROPERTIES
 # ---------------------------------------------------------------------------
 # 3. Пример статической линковки
 # ---------------------------------------------------------------------------
-add_executable(01_static_demo 01_статическая_библиотека.cpp)
+add_executable(01_static_demo 01_static_library.cpp)
 target_link_libraries(01_static_demo PRIVATE mathlib)
 
 # ---------------------------------------------------------------------------
 # 4. Пример загрузки динамической библиотеки во время выполнения
 # ---------------------------------------------------------------------------
-add_executable(02_dynamic_demo 02_динамическая_библиотека.cpp dynamic_library.h)
+add_executable(02_dynamic_demo 02_dynamic_library.cpp dynamic_library.h)
 target_link_libraries(02_dynamic_demo PRIVATE ${CMAKE_DL_LIBS})
 add_dependencies(02_dynamic_demo greeter)
 

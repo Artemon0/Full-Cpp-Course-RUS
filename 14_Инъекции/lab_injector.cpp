@@ -101,24 +101,28 @@ static fs::path executableDir(const char *argv0) {
         return fs::path(std::string(buffer, length)).parent_path();
     }
 #elif defined(__linux__)
-    std::error_code ec;
-    const fs::path exe = fs::canonical("/proc/self/exe", ec);
-    if (!ec) {
-        return exe.parent_path();
-    }
-#elif defined(__APPLE__)
-    char buffer[4096];
-    uint32_t size = sizeof(buffer);
-    if (_NSGetExecutablePath(buffer, &size) == 0) {
+    {
         std::error_code ec;
-        const fs::path exe = fs::canonical(buffer, ec);
+        const fs::path exe = fs::canonical("/proc/self/exe", ec);
         if (!ec) {
             return exe.parent_path();
         }
     }
+#elif defined(__APPLE__)
+    {
+        char buffer[4096];
+        uint32_t size = sizeof(buffer);
+        if (_NSGetExecutablePath(buffer, &size) == 0) {
+            std::error_code ec;
+            const fs::path exe = fs::canonical(buffer, ec);
+            if (!ec) {
+                return exe.parent_path();
+            }
+        }
+    }
 #endif
-    std::error_code ec;
-    return fs::absolute(argv0, ec).parent_path();
+    std::error_code fallbackError;
+    return fs::absolute(argv0, fallbackError).parent_path();
 }
 
 static void sleepMs(int milliseconds) {

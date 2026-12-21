@@ -69,8 +69,10 @@ echo "==> main_calculator.cpp + Calculator.cpp"
 echo "==> main_array.cpp + Array.cpp"
 "$CXX" $STD -fsyntax-only main_array.cpp Array.cpp
 
-echo "==> demo_include_guards/test_with.cpp"
-"$CXX" $STD -fsyntax-only "demo_include_guards/test_with.cpp"
+echo "==> demo_include_guards/test_with.cpp (если файл есть в репозитории)"
+if [ -f "demo_include_guards/test_with.cpp" ]; then
+    "$CXX" $STD -fsyntax-only "demo_include_guards/test_with.cpp"
+fi
 
 echo "==> example_hpp/main.cpp + Calculator.cpp"
 "$CXX" $STD -fsyntax-only "example_hpp/main.cpp" "example_hpp/Calculator.cpp"

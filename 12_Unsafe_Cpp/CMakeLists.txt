@@ -5,9 +5,9 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(unsafe_01_ub 01_undefined_behavior.cpp)
-add_executable(unsafe_02_memory 02_указатели_и_память.cpp)
-add_executable(unsafe_03_overflow 03_переполнение_буфера.cpp)
-add_executable(unsafe_04_bits 04_биты_и_type_punning.cpp)
+add_executable(unsafe_02_memory 02_pointers_and_memory.cpp)
+add_executable(unsafe_03_overflow 03_buffer_overflow.cpp)
+add_executable(unsafe_04_bits 04_bits_and_type_punning.cpp)
 
 foreach(target unsafe_01_ub unsafe_02_memory unsafe_03_overflow unsafe_04_bits)
     if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
