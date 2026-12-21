@@ -7,6 +7,13 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: compile-check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   classic-unix:
     name: Classic lessons (${{ matrix.os }})
@@ -51,7 +58,10 @@ jobs:
           sudo apt-get install -y cmake ninja-build g++ qt6-base-dev qt6-qpa-plugins
 
       - name: Configure
-        run: cmake -S . -B build -G Ninja
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+
+      - name: Check offsets updater script
+        run: python3 -m py_compile "16_Читы/tools/update_cs2_offsets.py"
 
       - name: Build
         run: cmake --build build
@@ -79,7 +89,7 @@ jobs:
             mingw-w64-x86_64-qt6-base
 
       - name: Configure
-        run: cmake -S . -B build -G Ninja
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 
       - name: Build
         run: cmake --build build

@@ -85,3 +85,7 @@ RELEASE*.md
 output/
 */output/
 *.exe
+
+# Маркер-файлы учебной лаборатории инъекций
+lab_plugin_marker.txt
+lab_plugin_marker_*.txt

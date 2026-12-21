@@ -1,7 +1,7 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.20)
 project(cpp_course_injection_lab LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Учебная цель, в которую мы внедряем библиотеку (только она и только как child).
@@ -14,8 +14,17 @@ set_target_properties(lab_plugin PROPERTIES
     VISIBILITY_INLINES_HIDDEN ON
 )
 
-# Учебный инжектор. Работает ТОЛЬКО с lab_target, запущенным им же самим.
-add_executable(lab_injector lab_injector.cpp)
+# Учебный инжектор: по умолчанию сам запускает lab_target и внедряет
+# lab_plugin; также умеет --pid/--process и разные --method.
+set(INJECTOR_SOURCES
+    lab_injector.cpp
+    injection_methods.h
+)
+if(WIN32)
+    list(APPEND INJECTOR_SOURCES manual_map.cpp manual_map.h)
+endif()
+
+add_executable(lab_injector ${INJECTOR_SOURCES})
 target_compile_definitions(lab_injector PRIVATE
     LAB_TARGET_FILENAME="$<TARGET_FILE_NAME:lab_target>"
     LAB_PLUGIN_FILENAME="$<TARGET_FILE_NAME:lab_plugin>"
@@ -28,6 +37,17 @@ if(WIN32)
 endif()
 
 if(BUILD_TESTING)
-    add_test(NAME injection_lab COMMAND lab_injector)
-    set_tests_properties(injection_lab PROPERTIES TIMEOUT 30)
+    if(WIN32)
+        # На Windows проверяем каждый способ внедрения в подконтрольный дочерний
+        # процесс: классический remote thread, NtCreateThreadEx, APC, Early Bird,
+        # перехват потока и manual map.
+        foreach(method loadlibrary ntcreatethreadex apc earlybird threadhijack manualmap)
+            add_test(NAME injection_lab_${method} COMMAND lab_injector --method ${method})
+            set_tests_properties(injection_lab_${method} PROPERTIES TIMEOUT 30)
+        endforeach()
+    else()
+        # POSIX: LD_PRELOAD / DYLD_INSERT_LIBRARIES (подключение загрузчиком).
+        add_test(NAME injection_lab COMMAND lab_injector --method ld_preload)
+        set_tests_properties(injection_lab PROPERTIES TIMEOUT 30)
+    endif()
 endif()

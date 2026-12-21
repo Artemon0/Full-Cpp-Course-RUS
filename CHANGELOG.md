@@ -2,6 +2,30 @@
 
 Все значимые изменения в проекте будут документированы в этом файле.
 
+## [2.1.0] - 2026-12-21
+
+### Добавлено
+- 🎯 **Раздел 16_Читы** — внешний чит для Windows x64:
+  - **CS2**: оффсеты из `a2x/cs2-dumper` — скрипт `tools/update_cs2_offsets.py` (скачивание/локальная папка `--dir`, генерация `cs2_dumper_defaults.hpp`), загрузка `offsets.json` + `client_dll.json` в рантайме (`--dumper`), обход списка сущностей чанками, чтение контроллеров/пешек, world-to-screen;
+  - **CS:GO Legacy**: статические оффсеты в отдельном файле `src/csgo_offsets.hpp` (сигнатуры + netvars), обход `client + dwEntityList + i*0x10`, триггербот по `m_iCrosshairId`;
+  - прозрачный click-through оверлей (GDI/layered window), ESP (боксы, здоровье, ники, дистанция, снаплайны, союзники), аимбот (`SendInput`, `--fov`, `--smooth`), триггербот, горячие клавиши;
+  - портативное ядро `cheat_core` (JSON-парсер, загрузчик оффсетов, математика) и тест `cheat_offsets_selftest` для всех ОС;
+  - README с разбором архитектуры, обновления оффсетов и ограничений.
+- 💉 **Раздел 14_Инъекции** расширен до 6 способов внедрения на Windows:
+  - `loadlibrary` (`CreateRemoteThread + LoadLibraryW`), `ntcreatethreadex` (`NtCreateThreadEx`), `apc` (`QueueUserAPC`), `earlybird` (`CREATE_SUSPENDED + APC + ResumeThread`), `threadhijack` (`SuspendThread + SetThreadContext + x64 shellcode`), `manualmap` (ручное отображение PE x64: секции, релокации, импорты, права страниц, вызов точки входа через стаб с `(base, DLL_PROCESS_ATTACH, nullptr)`);
+  - `manual_map.h/.cpp`, `injection_methods.h`, CLI `--method/--pid/--process/--dll/--seconds`, поддержка внешнего процесса;
+  - `lab_target` создаёт alertable-потоки с именем `lab_alertable_worker`; инжектор корректно выбирает их для APC/hijack;
+  - CTest-тесты на каждый способ (`injection_lab_loadlibrary`, `..._ntcreatethreadex`, `..._apc`, `..._earlybird`, `..._threadhijack`, `..._manualmap`); на POSIX — `ld_preload`;
+  - README с подробным разбором каждого метода, manual map, таблицей остальных способов (SetWindowsHookEx, AppInit_DLLs, DLL hijacking, IFEO, COM hijacking, process hollowing/ghosting, reflective DLL, ptrace, LD_PRELOAD, DYLD_INSERT_LIBRARIES) и «когда что нужно».
+- 🧩 **Раздел 17_Плагины_CS2** — полноценный курс по плагинам CS2 (Metamod:Source + s2sdk ветка `cs2`, AMBuild 2.2+, KHook): 10 уроков (анатомия плагина, сборка/установка на сервер, ConVar'ы и команды, интерфейсы, хуки, игровые события, сущности/схемы/оффсеты, сеть/чат, обновления CS2, отладка) + готовый AMBuild-проект `example_plugin/` (команды `mm_course_hello`, `mm_course_status`, ConVar'ы, хуки `GameFrame`/клиентских событий).
+- 🔧 **C++23** — весь проект переведён на стандарт C++23 (`CMakeLists.txt` всех разделов, `scripts/check_legacy.sh`); минимальная версия CMake поднята до 3.20.
+- 🖼️ **CI/CD** — workflow `compile-check.yml` получил `concurrency` и `permissions`, проверяет сборку/тесты на Ubuntu, Windows (MSYS2) и macOS с новыми разделами и C++23; исправлены предупреждения (`std::filesystem::u8path` и др.).
+- 📄 Обновлены корневые `README.md`, `CHANGELOG.md`, `RELEASE.md`, README разделов 13/14; `.gitignore` дополнен маркерами инъекций.
+
+### Изменено
+- `CMakeLists.txt`: версия проекта 2.1.0, опция `CPP_COURSE_BUILD_CHEATS` (раздел `16_Читы`), `CMAKE_CXX_STANDARD 23`.
+- Разделы `16_Читы` и `17_Плагины_CS2` добавлены в структуру курса; `17_Плагины_CS2` собирается отдельно через AMBuild (см. его README).
+
 ## [2.0.0] - 2026-12-21
 
 ### Добавлено

@@ -11,6 +11,7 @@
  * ============================================================================
  */
 
+#include <atomic>
 #include <chrono>
 #include <cstdint>
 #include <cstdlib>
@@ -45,6 +46,32 @@ static std::uint32_t currentPid() {
 #endif
 }
 
+#ifdef _WIN32
+namespace {
+std::atomic<bool> g_stopWorkers{false};
+
+// Поток в alertable-ожидании (SleepEx с bAlertable=TRUE). В таком состоянии
+// ядро доставляет APC — это нужно для демонстрации QueueUserAPC и
+// перехвата потока (thread hijacking) в учебной лаборатории.
+DWORD WINAPI alertableWorkerProc(LPVOID) {
+    // Помечаем поток понятным именем, чтобы инжектор мог выбрать именно
+    // рабочий поток lab_target, а не системный поток пула.
+    using SetThreadDescriptionFn = HRESULT(WINAPI *)(HANDLE, PCWSTR);
+    if (HMODULE kernel32 = GetModuleHandleW(L"kernel32.dll")) {
+        auto setThreadDescription = reinterpret_cast<SetThreadDescriptionFn>(
+            reinterpret_cast<void *>(GetProcAddress(kernel32, "SetThreadDescription")));
+        if (setThreadDescription) {
+            setThreadDescription(GetCurrentThread(), L"lab_alertable_worker");
+        }
+    }
+    while (!g_stopWorkers.load(std::memory_order_relaxed)) {
+        SleepEx(200, TRUE);
+    }
+    return 0;
+}
+}  // namespace
+#endif
+
 int main(int argc, char *argv[]) {
     setupConsole();
     std::cout.setf(std::ios::unitbuf);
@@ -62,10 +89,29 @@ int main(int argc, char *argv[]) {
     std::cout << "[lab_target] Запущен. PID=" << currentPid()
               << ". Буду работать " << seconds << " с.\n";
 
+#ifdef _WIN32
+    // Два рабочих потока в alertable-ожидании: цели для APC / hijack.
+    HANDLE workers[2] = {nullptr, nullptr};
+    for (HANDLE &worker : workers) {
+        worker = CreateThread(nullptr, 0, alertableWorkerProc, nullptr, 0, nullptr);
+    }
+    std::cout << "[lab_target] Alertable-потоки для APC/hijack: готовы.\n";
+#endif
+
     const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(seconds);
     while (std::chrono::steady_clock::now() < deadline) {
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
+
+#ifdef _WIN32
+    g_stopWorkers.store(true, std::memory_order_relaxed);
+    for (HANDLE worker : workers) {
+        if (worker) {
+            WaitForSingleObject(worker, 1000);
+            CloseHandle(worker);
+        }
+    }
+#endif
 
     std::cout << "[lab_target] Завершаю работу.\n";
     return 0;

@@ -1,0 +1,11 @@
+{
+    "name": "cs2_course_plugin",
+    "alias": "course",
+    "display_name": "CS2 Course Plugin",
+    "description": "Учебный плагин курса 17_Плагины_CS2 (Metamod:Source + s2sdk cs2)",
+    "author": "Full C++ Course",
+    "url": "https://github.com/Artemon0/Full-Cpp-Course-RUS",
+    "log_tag": "COURSE",
+    "license": "MIT",
+    "version": "1.0.0.{{git-shorthash}}"
+}

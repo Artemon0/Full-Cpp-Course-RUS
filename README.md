@@ -1,7 +1,7 @@
-# 🚀 Полный курс C++ — от основ до системного программирования (v2.0.0)
+# 🚀 Полный курс C++ — от основ до системного программирования (v2.1.0)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Language: C++17](https://img.shields.io/badge/Language-C%2B%2B17-blue.svg)](https://isocpp.org/)
+[![Language: C++23](https://img.shields.io/badge/Language-C%2B%2B23-blue.svg)](https://isocpp.org/)
 [![Platform: Windows | Linux | macOS](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](#)
 [![Compile Check](https://img.shields.io/github/actions/workflow/status/Artemon0/Full-Cpp-Course-RUS/compile-check.yml?label=Compile%20Check&logo=github)](https://github.com/Artemon0/Full-Cpp-Course-RUS/actions)
 [![GitHub stars](https://img.shields.io/github/stars/Artemon0/Full-Cpp-Course-RUS?style=social)](https://github.com/Artemon0/Full-Cpp-Course-RUS/stargazers)
@@ -10,34 +10,38 @@
 > **⚠️ ВНИМАНИЕ!** Курс создан с помощью нейросети и может содержать ошибки. Писать [@Artemon0000](https://t.me/Artemon0000)
 
 Комплексный курс по C++ с практическими примерами, консольными играми, Qt,
-динамическими библиотеками, сырой памятью и учебными системными проектами.
-**Версия 2.0.0 — полностью кроссплатформенная (Windows, Linux, macOS).**
+динамическими библиотеками, сырой памятью, инъекциями, внешними читами для
+CS2/CS:GO Legacy и разработкой плагинов CS2 на Metamod:Source.
+**Версия 2.1.0 — проект переведён на C++23, полностью кроссплатформенная
+сборка (Windows, Linux, macOS; сам чит — Windows x64).**
 
 🌐 **[Сайт курса](https://artemon0.github.io/Full-Cpp-Course-RUS/)** | 📚 **[Документация](https://github.com/Artemon0/Full-Cpp-Course-RUS)** | 🐛 **[Issues](https://github.com/Artemon0/Full-Cpp-Course-RUS/issues)**
 
 ---
 
-## ✨ Что нового в v2.0.0
+## ✨ Что нового в v2.1.0
 
 | Раздел | Что изучается |
 |--------|----------------|
 | 🖥️ **10_Qt** | Qt6 Widgets: окна, сигналы и слоты, `Q_OBJECT`, калькулятор, заметки с файлами и `QSettings` |
 | 📦 **11_Библиотеки** | Статические `.a`/`.lib`, динамические `.dll`/`.so`/`.dylib`, `LoadLibrary`/`dlopen`, `extern "C"`, ABI, безопасность загрузки |
 | ☢️ **12_Unsafe_Cpp** | Undefined Behavior, `reinterpret_cast`, placement new, `offsetof`/`container_of`, контролируемое переполнение буфера, type punning |
-| 🧠 **13_Память_и_процессы** | Кроссплатформенный `ProcessMemory`, учебная одиночная игра «Кузница Героя», мини-трейнер со сканером памяти (только одиночные игры и свои процессы!) |
-| 💉 **14_Инъекции** | Учебная лаборатория внедрения библиотеки **только в собственный подконтрольный процесс** (`lab_target`), разбор механизмов и защита |
+| 🧠 **13_Память_и_процессы** | Кроссплатформенный `ProcessMemory`, учебная одиночная игра «Кузница Героя», мини-трейнер со сканером памяти |
+| 💉 **14_Инъекции** | 6 способов внедрения: `CreateRemoteThread+LoadLibrary`, `NtCreateThreadEx`, `QueueUserAPC`, Early Bird, thread hijacking и **manual map** (плюс `LD_PRELOAD` на POSIX), разбор «когда что нужно» и защита |
 | 🎉 **15_Приколюхи** | Обработчик краша со стеком вызовов, арена-аллокатор, `constexpr`-вычисления, вращающийся ASCII-бублик |
+| 🎯 **16_Читы** | Внешний чит для **CS2** (оффсеты из `a2x/cs2-dumper`: скрипт обновления + загрузка JSON в рантайме) и **CS:GO Legacy** (статический `csgo_offsets.hpp`): ESP-оверлей, аимбот, триггербот |
+| 🧩 **17_Плагины_CS2** | Полный курс по плагинам CS2: Metamod:Source + s2sdk (ветка `cs2`), AMBuild, KHook-хуки, события, сущности/схемы, сеть и чат + готовый `example_plugin` |
 
 Подробности — в [CHANGELOG.md](CHANGELOG.md) и [RELEASE.md](RELEASE.md).
 
-> **⚠️ Этика и безопасность.** Материалы разделов 13–14 предназначены только для
-> обучения и собственных/одиночных процессов. В курсе **сознательно нет**
-> читов для многопользовательских игр (CS:GO Legacy, CS2, Dota 2 и др.),
-> автообновления оффсетов через `a2x`/`cs2dumper`, обхода античитов и
-> универсального инжектора по PID. Читерство в мультиплеере вредит другим
-> игрокам, нарушает правила игр и может быть незаконным. Подробнее — в README
-> разделов [13_Память_и_процессы](13_Память_и_процессы/README.md) и
-> [14_Инъекции](14_Инъекции/README.md).
+> **⚠️ Замечание.** Материалы разделов 13–17 посвящены системному
+> программированию: работе с памятью, инъекциям, внешним читам и серверным
+> плагинам. Применяйте их к собственным процессам, серверам и проектам;
+> использование читов в мультиплеере нарушает правила игр и может привести к
+> блокировке аккаунта. Подробности — в README разделов
+> [13_Память_и_процессы](13_Память_и_процессы/README.md),
+> [14_Инъекции](14_Инъекции/README.md), [16_Читы](16_Читы/README.md) и
+> [17_Плагины_CS2](17_Плагины_CS2/README.md).
 
 ---
 
@@ -62,8 +66,10 @@
 - `11_Библиотеки/` — `mathlib` (static), `greeter` (shared), `dynamic_library.h`, два демо (+ [README](11_Библиотеки/README.md))
 - `12_Unsafe_Cpp/` — 4 урока по UB и сырой памяти (+ [README](12_Unsafe_Cpp/README.md))
 - `13_Память_и_процессы/` — `process_memory`, `game_target`, `trainer` (+ [README](13_Память_и_процессы/README.md))
-- `14_Инъекции/` — `lab_target`, `lab_plugin`, `lab_injector` (+ [README](14_Инъекции/README.md))
+- `14_Инъекции/` — `lab_target`, `lab_plugin`, `lab_injector` (6 способов + manual map), обзор других методов и защита (+ [README](14_Инъекции/README.md))
 - `15_Приколюхи/` — crash handler, arena, constexpr, ASCII donut (+ [README](15_Приколюхи/README.md))
+- `16_Читы/` — внешний чит CS2 (`a2x/cs2-dumper`) + CS:GO Legacy (`csgo_offsets.hpp`), ESP/aimbot/triggerbot (+ [README](16_Читы/README.md))
+- `17_Плагины_CS2/` — курс по плагинам CS2 (Metamod:Source + s2sdk `cs2`) и проект `example_plugin/` (+ [README](17_Плагины_CS2/README.md))
 
 ### 🎮 Практические проекты (консольные игры)
 
@@ -78,9 +84,11 @@
 
 ### Требования
 
-- Компилятор с поддержкой **C++17**: GCC 11+, Clang 14+ или MSVC 2022
-- **CMake 3.16+** и **Ninja** (или Make)
+- Компилятор с поддержкой **C++23**: GCC 13+, Clang 16+ или MSVC 2022 17.9+
+- **CMake 3.20+** и **Ninja** (или Make)
 - **Qt6** — необязательно: если не найден, раздел `10_Qt` просто пропускается
+- Для раздела `16_Читы` (сам чит) — Windows x64; ядро и тесты собираются везде
+- Для раздела `17_Плагины_CS2` — отдельный стек Metamod/AMBuild/s2sdk (см. его README), в CMake курса не входит
 
 ### Установка зависимостей
 
@@ -125,8 +133,9 @@ cmake -S . -B build -G Ninja -DCMAKE_PREFIX_PATH=C:/Qt/6.8.0/mingw_64
 ```bash
 ./build/build_modules/11_libraries/02_dynamic_demo
 ./build/build_modules/13_process_memory/trainer --demo
-./build/build_modules/14_injection/lab_injector
+./build/build_modules/14_injection/lab_injector --method manualmap
 ./build/build_modules/15_fun/fun_04_donut
+./build/build_modules/16_cheats/external_cheat --help   # Windows: чит для CS2/CS:GO
 ```
 
 > 💡 На Windows пути к объектным файлам CMake для новых разделов сделаны

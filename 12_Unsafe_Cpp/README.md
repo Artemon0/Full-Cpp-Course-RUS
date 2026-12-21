@@ -100,8 +100,8 @@ ctest --test-dir build -R unsafe --output-on-failure
 Вручную (GCC/Clang):
 
 ```bash
-g++ -std=c++17 -O2 -Wall -Wextra "12_Unsafe_Cpp/01_undefined_behavior.cpp" -o ub
-g++ -std=c++17 -O2 -fsanitize=address,undefined "12_Unsafe_Cpp/02_pointers_and_memory.cpp" -o mem
+g++ -std=c++23 -O2 -Wall -Wextra "12_Unsafe_Cpp/01_undefined_behavior.cpp" -o ub
+g++ -std=c++23 -O2 -fsanitize=address,undefined "12_Unsafe_Cpp/02_pointers_and_memory.cpp" -o mem
 ```
 
 > 💡 Почему примеры UB не запускаются «по-настоящему»? Потому что их результат

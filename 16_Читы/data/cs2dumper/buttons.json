@@ -1,0 +1,20 @@
+{
+  "client.dll": {
+    "attack": 35842432,
+    "attack2": 35842576,
+    "back": 35843152,
+    "duck": 35843872,
+    "forward": 35843008,
+    "jump": 35843728,
+    "left": 35843296,
+    "lookatweapon": 39273600,
+    "reload": 35842288,
+    "right": 35843440,
+    "showscores": 39273312,
+    "sprint": 35842144,
+    "turnleft": 35842720,
+    "turnright": 35842864,
+    "use": 35843584,
+    "zoom": 39273456
+  }
+}
